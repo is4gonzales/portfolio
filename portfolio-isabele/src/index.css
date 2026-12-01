@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-page: #F8EFEA;
+  --color-bg-card: #FFFDFB;
+  --color-bg-surface: #FFFDFB;
+  --color-ink: #18181B;
+  --color-accent: #9D174D;
+  --color-berry: #9D174D;
+  --color-accent-light: #F3E2E5;
+  --color-border: #E7D8D2;
+  --color-petal: #F3E2E5;
+  --color-sage: #84A98C;
+
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-serif: "Lora", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #F8EFEA;
+    color: #18181B;
+    font-family: "Inter", system-ui, sans-serif;
+  }
+
+  :focus-visible {
+    outline: 2px solid #9D174D;
+    outline-offset: 3px;
+  }
+}
+
+/* Dinossauro andando de um lado para o outro */
+@keyframes dinoWalkBackAndForth {
+  0% {
+    left: 1%;
+    transform: scaleX(1);
+  }
+  49% {
+    left: calc(99% - 48px);
+    transform: scaleX(1);
+  }
+  50% {
+    left: calc(99% - 48px);
+    transform: scaleX(-1);
+  }
+  99% {
+    left: 1%;
+    transform: scaleX(-1);
+  }
+  100% {
+    left: 1%;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes dinoStepBounce {
+  0%, 100% {
+    transform: translateY(0px) rotate(-4deg);
+  }
+  25% {
+    transform: translateY(-4px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(0px) rotate(4deg);
+  }
+  75% {
+    transform: translateY(-4px) rotate(0deg);
+  }
+}
+
+.dino-runner {
+  position: absolute;
+  bottom: 1px;
+  left: 1%;
+  animation: dinoWalkBackAndForth 38s linear infinite;
+  will-change: left, transform;
+}
+
+.dino-waddle {
+  animation: dinoStepBounce 0.75s ease-in-out infinite;
+  transform-origin: bottom center;
+}
